@@ -15,8 +15,8 @@ Frequent employee turnover leads to high recruitment and training costs, loss of
 
 * **Objective:** Build and evaluate predictive classification models in **IBM SPSS Modeler 19.0** to categorize employees as `Active` or `Churned`.
 * **Dataset Scale:**
-  * **Training Dataset:** 30,000 historical employee records across 20 fields (`PayWell_Employee_Churn`).
-  * **Testing Dataset:** 10,000 separate employee records across 20 fields (`PayWell_2_EmployeeChurn`).
+  * **Training Dataset:** 30,000 historical employee records across 20 fields (`PayWell_Employee_Churn.xlsx`).
+  * **Testing Dataset:** 10,000 separate employee records across 20 fields (`PayWell_2_EmployeeChurn.xlsx`).
 
 ---
 
@@ -24,10 +24,12 @@ Frequent employee turnover leads to high recruitment and training costs, loss of
 
 | File Name | Description |
 | :--- | :--- |
-| `IBM_PROBLEM_STATEMENT_mbPN0t.pdf` | Official HR problem statement outlining business context, dataset sizes, and project goals. |
-| `IBM_project_procedure_keQtHT.docx` | Complete step-by-step documentation with screenshots of data ingestion, modeling, evaluation, and testing. |
-| `IBM_project_stream_1NEtwv.pdf` | Visual export of the complete IBM SPSS Modeler 19.0 stream architecture (training and testing pipelines). |
-| `PayWell_2_EmployeeChurn_fP9atE.xlsx` | Testing dataset containing 10,000 employee records (`TESTEMP100001` – `TESTEMP110000`) used to evaluate the winning model. |
+| `IBM PROBLEM STATEMENT.pdf` | Official HR problem statement outlining business context, dataset sizes, and project goals. |
+| `IBM project procedure.pdf` | Complete step-by-step documentation with screenshots of data ingestion, modeling, evaluation, and testing. |
+| `IBM project stream.pdf` | Visual export of the complete IBM SPSS Modeler 19.0 stream architecture (training and testing pipelines). |
+| `PayWell_Employee_Churn.xlsx` | Training dataset containing 30,000 historical employee records used to build and evaluate the classification models. |
+| `PayWell_2_EmployeeChurn.xlsx` | Testing dataset containing 10,000 employee records (`TESTEMP100001` – `TESTEMP110000`) used to score and evaluate the winning model. |
+| `README.md` | Project overview, dataset schema, methodology, and model evaluation findings. |
 
 ---
 
@@ -46,7 +48,7 @@ Both the training and testing datasets contain **20 attributes**:
 ## ⚙️ Methodology & SPSS Modeler Workflow
 
 ### Phase 1: Model Development (Training Stream)
-1. **Data Ingestion (`Excel` & `Table` Nodes):** Imported the 30,000-record training dataset (`PayWell_Employee_Churn`) and inspected the raw records.
+1. **Data Ingestion (`Excel` & `Table` Nodes):** Imported the 30,000-record training dataset (`PayWell_Employee_Churn.xlsx`) and inspected the raw records.
 2. **Field Configuration (`Type` Node):** Defined measurement levels and assigned roles, setting `churn_status` as the **Target** and key features (`gender`, `age`, `employment_level`, `projects_completed_12m`, `job_satisfaction_score`, etc.) as **Inputs**.
 3. **Model Training:** Trained three supervised classification models in parallel:
    * **CHAID** (Decision Tree)
@@ -55,7 +57,7 @@ Both the training and testing datasets contain **20 attributes**:
 4. **Model Evaluation (`Analysis` Node):** Compared model coincidence matrices and accuracy metrics on the training data.
 
 ### Phase 2: Model Deployment & Testing (Testing Stream)
-5. **Testing Data Prep (`Excel` & `Type` Nodes):** Imported the 10,000-record `PayWell_2_EmployeeChurn` dataset and aligned field types/roles with the training stream.
+5. **Testing Data Prep (`Excel` & `Table` / `Type` Nodes):** Imported the 10,000-record `PayWell_2_EmployeeChurn.xlsx` dataset and aligned field types/roles with the training stream.
 6. **Scoring (`Random Trees` Model Nugget):** Applied the trained **Random Trees** nugget to score the testing dataset.
 7. **Post-Processing (`Filter` & `Select` Nodes):**
    * Filtered out 14 non-essential fields and renamed model output fields (`$R-churn_status` → `churn_possibility`, `$RC-churn_status` → `churn_ratio`).
@@ -81,3 +83,4 @@ Both the training and testing datasets contain **20 attributes**:
 
 * **IBM SPSS Modeler 19.0** (to open and execute `.str` stream files)
 * **Microsoft Excel** (to view `.xlsx` datasets)
+* **PDF Viewer** (to review the problem statement, procedure documentation, and stream diagram)
